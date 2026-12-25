@@ -4,7 +4,7 @@ import AdminExtraModules from './AdminExtraModules';
 
 import{API}from'./api';
 type Row=Record<string,any>;
-const sections=['Overview','User Management','Faculty Allocation','Scrutinizer Allocation','Notification Management','Settings'] as const;
+const sections=['Overview','User Management','Faculty Allocation','Scrutinizer Allocation','Notification Management','Activity Logs & Audit','Settings'] as const;
 const roles=['admin','staff','scooter','student'];
 const isAllocationSection=(section:string)=>section==='Faculty Allocation'||section==='Scrutinizer Allocation';
 const idOf=(value:any)=>typeof value==='object'&&value?String(value._id||value.id||''):String(value||'');
@@ -149,11 +149,12 @@ export default function AdminDashboard({token,onToast,page,onNavigate}:{token:st
  };
 
  return <section className="admin-dashboard">
-  <div className="admin-heading"><div><span className="eyebrow">SYSTEM ADMINISTRATION</span><h1>{section}</h1><p>Manage EduVault users and academic allocations.</p></div>{!['Overview','Settings'].includes(section)&&<button className="primary" onClick={()=>open()}><Plus size={16}/>{section==='Faculty Allocation'?'Add Faculty Allocation':section==='Scrutinizer Allocation'?'Assign Scrutinizer':'Add User'}</button>}</div>
-  <nav className="admin-tabs">{sections.map(label=><button key={label} className={section===label?'selected':''} onClick={()=>onNavigate(label)}>{label}</button>)}</nav>
+  <div className="admin-heading"><div><span className="eyebrow">SYSTEM ADMINISTRATION</span><h1>{section}</h1><p>Manage EduVault users and academic allocations.</p></div>{['User Management','Faculty Allocation','Scrutinizer Allocation'].includes(section)&&<button className="primary" onClick={()=>open()}><Plus size={16}/>{section==='Faculty Allocation'?'Add Faculty Allocation':section==='Scrutinizer Allocation'?'Assign Scrutinizer':'Add User'}</button>}</div>
+  <nav className="admin-tabs">{sections.map(label=><button key={label} className={section===label?'selected':''} onClick={()=>onNavigate(label)}>{label==='Activity Logs & Audit'&&<Activity size={14}/>} {label}</button>)}</nav>
   {section==='Overview'?<><div className="admin-metrics">{metricCards.map(([label,value,Icon])=><article className="stat" key={label}><span className="stat-icon blue"><Icon/></span><div><small>{label}</small><h2>{value??'0'}</h2></div></article>)}</div><p className="admin-note"><ShieldCheck size={16}/> Staff upload, Scrutinizers verify, and HOD retains final document approval.</p></>
    :section==='Settings'?<div className="resource admin-users"><h3>Admin settings</h3><p>Manage your profile and password from Settings. Use Sign out in the sidebar to end your session.</p></div>
    :section==='Notification Management'?<AdminExtraModules module={section} token={token} onToast={onToast}/>
+   :section==='Activity Logs & Audit'?<AdminExtraModules module={section} token={token} onToast={onToast}/>
    :<><div className="admin-tools"><div className="search"><Search/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder={section==='Faculty Allocation'?'Search faculty...':section==='Scrutinizer Allocation'?'Search scrutinizer...':'Search users...'}/></div>{section==='User Management'&&<select aria-label="Filter users by role" value={filterRole} onChange={event=>setFilterRole(event.target.value)}><option value="all">All roles</option>{roles.map(role=><option key={role} value={role}>{roleName(role)}</option>)}</select>}<button className="outline" onClick={load}>Refresh</button></div>
     {isAllocationSection(section)?<div className="allocation-list"><h3>{busy?'Loading...':`${filtered.length} allocation${filtered.length===1?'':'s'}`}</h3>{filtered.map(allocationCard)}{!busy&&!filtered.length&&<p className="admin-empty">No allocations have been created yet.</p>}</div>
      :<div className="resource admin-users"><h3>{busy?'Loading...':`${filtered.length} user${filtered.length===1?'':'s'}`}</h3>{filtered.map(row=><div className="managed-user" key={row.id}><div><b>{row.name}</b><small>{row.email}</small><span className="managed-role">{roleName(row.role)} · Registered {row.createdAt?new Date(row.createdAt).toLocaleDateString():'date unavailable'} · {row.isActive===false?'Inactive':'Active'}</span></div><div className="admin-row-actions"><button className="outline" onClick={()=>open(row)}>Edit</button><button className="outline" onClick={()=>setActive(row)}>{row.isActive===false?<><UserCheck size={14}/>Activate</>:<><UserX size={14}/>Deactivate</>}</button><button className="reject" onClick={()=>remove(row)}><Trash2 size={14}/>Delete</button></div></div>)}{!busy&&!filtered.length&&<p>No matching users.</p>}</div>}

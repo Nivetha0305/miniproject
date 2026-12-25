@@ -192,3 +192,28 @@
 .star-btn.active{color:#d97706;border-color:#f59e0b;background:#fffbeb}
 .bookmark-active{background:#e8f1ff;border-color:#1e5694;color:#1e5694}
 @media(max-width:760px){.quiz-options-grid{grid-template-columns:1fr}.assistant-input-row{flex-direction:column}.analytics-grid{margin:0 14px}}
+.student-marks{padding:18px clamp(14px,2.4vw,34px) 34px}
+.student-marks-results{display:grid;gap:18px}
+.student-mark-result{display:grid;gap:18px}
+.student-mark-details{overflow:hidden;background:#fff;border:1px solid #dce5f0;border-radius:14px;box-shadow:0 4px 14px #173a5b0a}
+.student-mark-details h3{display:flex;align-items:center;gap:8px;margin:0;padding:11px 16px;background:#142e57;color:#fff;font:700 14px Manrope,sans-serif}
+.student-mark-table-scroll{overflow-x:auto}
+.student-mark-details table{width:100%;border-collapse:collapse;text-align:left}
+.student-mark-details th,.student-mark-details td{padding:10px 14px;border-right:1px solid #dbe5f1}
+.student-mark-details th:last-child,.student-mark-details td:last-child{border-right:0}
+.student-mark-details th{background:#e6f0ff;color:#233b5c;font-size:12px;font-weight:700}
+.student-mark-details td{color:#192f4e;font-size:13px;font-weight:600}
+.student-mark-details tbody tr{border-top:1px solid #dbe5f1}
+.student-mark-score{color:#1e5cad!important;font-size:18px!important;font-weight:800!important}
+.student-mark-table-status{display:inline-block;padding:5px 12px;border-radius:999px;background:#dcf7e8;color:#12804a;font-size:12px;font-weight:700}
+.student-mark-table-status.failed{background:#fee2e2;color:#b91c1c}
+.student-mark-table-status.unavailable{background:#e2e8f0;color:#475569}
+.marks-upload-modes{display:flex;gap:8px;margin:12px 0}
+.marks-csv-help{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px solid #dbe5f1;border-radius:9px;background:#f6f9fd}
+.marks-csv-help p,.marks-csv-count{margin:0;color:#475569;font-size:12px;line-height:1.45}
+.marks-csv-help button{justify-self:start}
+.marks-form-error li{margin-top:4px}
+.student-mark-encouragement{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border:1px solid #cfe0ff;border-radius:13px;background:#e9f2ff;color:#164eaa;font-size:13px;font-weight:600}
+.student-mark-encouragement span{display:flex;align-items:center;gap:9px}
+.student-mark-encouragement>svg{color:#e5a900;fill:#ffd84d;stroke:#e5a900}
+@media(max-width:760px){.student-marks{padding:12px 14px 24px}.student-mark-details h3{padding:9px 12px;font-size:13px}.student-mark-details table{min-width:600px}.student-mark-details th,.student-mark-details td{padding:8px 10px;font-size:11px}.student-mark-details .student-mark-score{font-size:15px!important}.student-mark-encouragement{padding:9px 11px;font-size:11px}.student-mark-encouragement span{gap:7px}.student-mark-encouragement span svg{width:16px;height:16px}.student-mark-encouragement>svg{width:22px;height:22px}}

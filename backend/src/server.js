@@ -12,17 +12,13 @@ import { registerExpandedModules } from './modules_m10_m15.js';
 dotenv.config();
 const app = express();
 const allowedOrigins = new Set([
-  ...(process.env.CLIENT_URL || 'http://localhost:5173').split(',').map(v => v.trim()).filter(Boolean),
-  'http://localhost:5173',
-  'http://127.0.0.1:5173'
+  ...(process.env.CLIENT_URL || 'http://localhost:5174').split(',').map(v => v.trim()).filter(Boolean),
+  'http://localhost:5174',
+  'http://127.0.0.1:5174'
 ]);
 app.use(cors({
   origin: (origin, cb) => {
-    if (
-      !origin ||
-      allowedOrigins.has(origin) ||
-      /^https?:\/\/(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$/i.test(origin)
-    ) {
+    if (!origin || allowedOrigins.has(origin)) {
       return cb(null, true);
     }
     return cb(new Error('Not allowed by CORS'));
@@ -449,18 +445,32 @@ app.get('/api/allocations/me', auth, roles('staff', 'scooter'), async (req, res,
       : { scrutinizerId: req.user.id };
     const allocations = await populateAllocation(AcademicRecord.find({ kind: 'allocation', ...filter }).sort({ academicYear: -1, semester: 1, department: 1, className: 1, subject: 1 }));
     if (req.user.role === 'staff') {
-      const scrRecords = await AcademicRecord.find({ kind: 'allocation', scrutinizerId: { $exists: true, $ne: null } }).populate('scrutinizerId', 'name email');
+      const [scrRecords, scrUsers] = await Promise.all([
+        AcademicRecord.find({ kind: 'allocation', scrutinizerId: { $exists: true, $ne: null } }).populate('scrutinizerId', 'name email'),
+        User.find({ role: 'scooter', isActive: { $ne: false } }).select('name email subject')
+      ]);
       const enriched = allocations.map(a => {
         const obj = a.toObject ? a.toObject() : { ...a };
         const normSubj = String(obj.subject || '').trim().toLowerCase();
         const normYear = String(obj.academicYear || '').trim().toLowerCase();
         const normSem = String(obj.semester || '').trim().toLowerCase();
-        const match = obj.scrutinizerId ? { scrutinizerId: obj.scrutinizerId } : scrRecords.find(s =>
+        const exactMatch = obj.scrutinizerId ? { scrutinizerId: obj.scrutinizerId } : scrRecords.find(s =>
           String(s.subject || '').trim().toLowerCase() === normSubj &&
           (!s.academicYear || !normYear || String(s.academicYear).trim().toLowerCase() === normYear) &&
           (!s.semester || !normSem || String(s.semester).trim().toLowerCase() === normSem)
         );
-        return { ...obj, scrutinizer: match?.scrutinizerId ? { name: match.scrutinizerId.name, email: match.scrutinizerId.email } : null };
+        const semMatch = exactMatch || scrRecords.find(s =>
+          String(s.subject || '').trim().toLowerCase() === normSubj &&
+          (!s.semester || !normSem || String(s.semester).trim().toLowerCase() === normSem)
+        );
+        const subjMatch = semMatch || scrRecords.find(s =>
+          String(s.subject || '').trim().toLowerCase() === normSubj
+        );
+        const userFallback = !subjMatch?.scrutinizerId
+          ? scrUsers.find(u => String(u.subject || '').trim().toLowerCase() === normSubj)
+          : null;
+        const scr = subjMatch?.scrutinizerId || userFallback;
+        return { ...obj, scrutinizer: scr ? { name: scr.name, email: scr.email } : null };
       });
       return res.json(enriched);
     }
@@ -567,13 +577,14 @@ app.post('/api/materials/:id/scooter-review', auth, roles('scooter'), async (req
   if (!['approve', 'reject'].includes(decision)) return res.status(400).json({ message: 'Choose approve or reject' });
   if (decision === 'reject' && !String(note || '').trim()) return res.status(400).json({ message: 'Enter a reason for rejection' });
   if (decision === 'reject') { item.status = 'scooter-rejected'; item.scooterReviewedBy = req.user.name; item.scooterNote = String(note).trim(); item.publishedAt = undefined; }
-  else { item.status = 'published'; item.scooterReviewedBy = req.user.name; item.scooterNote = String(note || 'Approved').trim(); item.publishedAt = new Date(); }
+  else { item.status = 'pending-hod'; item.scooterReviewedBy = req.user.name; item.scooterNote = String(note || 'Verified').trim(); item.publishedAt = undefined; }
   await item.save(); await audit(req.user, decision === 'reject' ? 'reject' : 'verify', 'material', item._id, item.title); res.json(item);
 });
 app.post('/api/materials/:id/hod-review', auth, roles('hod'), async (req, res) => {
   const { decision, note } = req.body; const item = await Material.findById(req.params.id);
   if (!item) return res.status(404).json({ message: 'Not found' });
   if (decision === 'reject') return res.status(400).json({ message: 'HOD approval does not support rejection' });
+  if (!['pending-hod', 'scooter-verified'].includes(item.status)) return res.status(400).json({ message: 'This document must be verified by Scrutinizer before HOD approval' });
   item.status = 'published'; item.hodReviewedBy = req.user.name; item.hodNote = note || 'Approved'; item.publishedAt = new Date();
   await item.save(); await audit(req.user, 'publish', 'material', item._id, item.title); res.json(item);
 });
@@ -641,6 +652,115 @@ app.post('/api/marks', auth, roles('staff'), async (req, res, next) => {
     next(error);
   }
 });
+app.post('/api/marks/bulk', auth, roles('staff'), async (req, res, next) => {
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+  const examType = typeof body.examType === 'string' ? body.examType.trim() : '';
+  const rows = body.marks;
+  if (!subject || !['CAT-1', 'CAT-2', 'CAT-3'].includes(examType)) {
+    return res.status(400).json({ message: 'Subject and CAT exam are required' });
+  }
+  if (!Array.isArray(rows) || rows.length === 0 || rows.length > 500) {
+    return res.status(400).json({ message: 'Upload a CSV with between 1 and 500 student rows' });
+  }
+
+  const errors = [];
+  const registerNumbers = new Set();
+  const submittedRows = rows.map((row, index) => {
+    const rowNumber = index + 2;
+    if (!row || typeof row !== 'object' || Array.isArray(row)) {
+      errors.push(`Row ${rowNumber}: invalid row data.`);
+      return null;
+    }
+
+    const studentName = typeof row.studentName === 'string' ? row.studentName.trim().replace(/\s+/g, ' ') : '';
+    const registerNumber = normalizeRegisterNumber(row.registerNumber);
+    const hasScore = typeof row.score === 'number' || typeof row.score === 'string' && row.score.trim() !== '';
+    const hasTotal = typeof row.total === 'number' || typeof row.total === 'string' && row.total.trim() !== '';
+    const score = Number(row.score);
+    const total = Number(row.total);
+    let valid = true;
+
+    if (!studentName || !registerNumber) {
+      errors.push(`Row ${rowNumber}: student name and register number are required.`);
+      valid = false;
+    }
+    if (registerNumber && registerNumbers.has(registerNumber)) {
+      errors.push(`Row ${rowNumber}: duplicate register number ${registerNumber}.`);
+      valid = false;
+    }
+    if (registerNumber) registerNumbers.add(registerNumber);
+    if (!hasScore || !hasTotal || !Number.isFinite(score) || !Number.isFinite(total) || score < 0 || total <= 0 || score > total) {
+      errors.push(`Row ${rowNumber}: enter a score from 0 to a positive total.`);
+      valid = false;
+    }
+    return valid ? { rowNumber, studentName, registerNumber, score, total } : null;
+  });
+  if (errors.length) return res.status(400).json({ message: 'No marks were saved. Fix the CSV rows and upload again.', errors });
+
+  try {
+    const validRows = submittedRows.filter(Boolean);
+    const students = await User.find({
+      role: 'student',
+      registerNumber: { $in: validRows.map(row => row.registerNumber) }
+    }).select('name registerNumber');
+    const studentsByRegister = new Map(students.map(student => [normalizeRegisterNumber(student.registerNumber), student]));
+    const marks = [];
+
+    for (const row of validRows) {
+      const student = studentsByRegister.get(row.registerNumber);
+      if (!student) {
+        errors.push(`Row ${row.rowNumber}: no registered student has register number ${row.registerNumber}.`);
+        continue;
+      }
+      const normalizeName = value => String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      if (normalizeName(student.name) !== normalizeName(row.studentName)) {
+        errors.push(`Row ${row.rowNumber}: student name does not match register number ${row.registerNumber}.`);
+        continue;
+      }
+      marks.push({
+        studentId: student._id.toString(),
+        studentName: student.name,
+        rollNo: student.registerNumber,
+        score: row.score,
+        total: row.total
+      });
+    }
+
+    if (errors.length) return res.status(400).json({ message: 'No marks were saved. Fix the CSV rows and upload again.', errors });
+
+    const subjectKey = normalizeSubject(subject);
+    let item = await Material.findOne({
+      category: 'marks', uploader: req.user.id, subjectKey, examType, status: 'published'
+    }).sort({ createdAt: -1 });
+    if (!item) {
+      item = new Material({
+        title: `${examType} Marks`,
+        subject,
+        subjectKey,
+        category: 'marks',
+        examType,
+        marksData: marks,
+        uploader: req.user.id,
+        status: 'published',
+        publishedAt: new Date()
+      });
+    } else {
+      for (const mark of marks) {
+        const existingIndex = item.marksData.findIndex(entry =>
+          entry.studentId === mark.studentId || normalizeRegisterNumber(entry.rollNo) === normalizeRegisterNumber(mark.rollNo)
+        );
+        if (existingIndex < 0) item.marksData.push(mark);
+        else item.marksData[existingIndex] = mark;
+      }
+      item.publishedAt = new Date();
+    }
+    await item.save();
+    res.json({ message: 'Marks saved and published to the matching students', count: marks.length });
+  } catch (error) {
+    next(error);
+  }
+});
 app.get('/api/marks/me', auth, roles('student'), async (req, res) => {
   const docs = await Material.find({ category: 'marks', status: 'published' });
   const rows = docs.flatMap(d => d.marksData
@@ -671,5 +791,5 @@ app.use((error, _req, res, _next) => {
 });
 
 mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/mca_eduvault')
-  .then(() => app.listen(process.env.PORT || 5000, () => console.log('EduVault API running')))
+  .then(() => app.listen(process.env.PORT || 5000, '127.0.0.1', () => console.log('EduVault API running')))
   .catch(err => { console.error('MongoDB connection failed:', err.message); process.exit(1) });

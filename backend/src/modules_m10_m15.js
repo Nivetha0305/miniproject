@@ -1164,7 +1164,7 @@ export function registerExpandedModules({
         item.qrToken = crypto.randomBytes(10).toString('hex');
         await item.save();
       }
-      const clientOrigin = req.headers.origin || (process.env.CLIENT_URL || 'http://localhost:5173').split(',')[0].trim();
+      const clientOrigin = req.headers.origin || (process.env.CLIENT_URL || 'http://localhost:5174').split(',')[0].trim();
       const shareUrl = `${clientOrigin}/?qr=${item.qrToken}`;
       const svg = generateQrSvg(shareUrl);
       res.json({ qrToken: item.qrToken, shareUrl, svg, title: item.title, version: item.version || 1 });

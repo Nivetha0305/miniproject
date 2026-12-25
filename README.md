@@ -13,10 +13,11 @@ Staff uploads study material, question paper, answer paper, or marks → Scrutin
 Frontend: React + Vite + TypeScript + Tailwind CSS
 Backend: Node.js + Express + MongoDB + JWT + Multer
 
-## Access Links (Localhost & Network)
-- **Frontend Portal**: [http://localhost:5173](http://localhost:5173)
+## Local Access
+- **Frontend Portal**: [http://localhost:5174](http://localhost:5174)
 - **Backend API Health**: [http://localhost:5000/api/health](http://localhost:5000/api/health)
-- **Share on Same Wi-Fi / LAN**: `http://<your-local-ip>:5173` (Vite runs with `--host` and automatically connects to `<your-local-ip>:5000/api`)
+
+Both services listen on this computer only and are not available to other devices on the network.
 
 ## Run locally
 Requirements: Node.js 20+, MongoDB Atlas or local MongoDB.
@@ -24,7 +25,7 @@ Requirements: Node.js 20+, MongoDB Atlas or local MongoDB.
 ### Quick start on Windows
 1. Configure `backend/.env` with a reachable MongoDB connection and the required secrets.
 2. Double-click `start-eduvault.bat` in the project folder.
-3. The script starts the backend first, waits for it to listen, then starts the frontend and opens `http://localhost:5173`.
+3. The script starts the backend first, waits for it to listen, then starts the frontend and opens `http://localhost:5174`.
 
 Keep both terminal windows open while using the portal. If MongoDB or the backend cannot start, the launcher reports that startup did not complete; check the backend terminal for the cause.
 

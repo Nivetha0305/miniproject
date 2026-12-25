@@ -7,6 +7,7 @@ const audienceLabel=(value:string)=>({all:'Everyone',student:'Students',staff:'F
 const typeLabel=(value:string)=>({general:'General Announcement',academic:'Academic Updates',approval:'Document Approval Updates',important:'Important Announcements'}[value]||value);
 const statusLabel=(value:string)=>({pending:'Pending',approved:'Approved',rejected:'Rejected', 'correction-required':'Correction Required'}[value]||value);
 const documentAdminStatus=(row:Row)=>row.adminStatus||(['pending-scooter','scooter-rejected','pending-hod','hod-rejected','published'].includes(row.status)?'approved':row.status==='admin-rejected'?'rejected':row.status==='admin-correction'?'correction-required':'pending');
+const roleName=(role:string)=>({admin:'Admin',staff:'Faculty',scooter:'Scrutinizer',student:'Student',hod:'HOD'}[role]||role);
 
 export function NotificationInbox({token,expanded=false,onClose,onUnreadChange}:{token:string;expanded?:boolean;onClose?:()=>void;onUnreadChange?:(count:number)=>void}){
  const[items,setItems]=useState<Row[]>([]);

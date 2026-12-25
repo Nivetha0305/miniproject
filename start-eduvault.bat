@@ -5,10 +5,10 @@ cd /d "%~dp0"
 call :ensure_service 5000 "EduVault Backend" "cd /d backend && npm run dev"
 if errorlevel 1 exit /b 1
 
-call :ensure_service 5173 "EduVault Frontend" "cd /d frontend && npm run dev -- --host"
+call :ensure_service 5174 "EduVault Frontend" "cd /d frontend && npm run dev -- --host 127.0.0.1 --port 5174 --strictPort"
 if errorlevel 1 exit /b 1
 
-start "" "http://localhost:5173"
+start "" "http://localhost:5174"
 exit /b 0
 
 :ensure_service

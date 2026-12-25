@@ -1,0 +1,250 @@
+{
+  "planHash": "6e9a5283cc6982c623ad3ede8deedfe24fa17e919314c010253c44513b97d60e",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-25T14:48:17.7405400Z",
+  "retryCount": 3,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 70746,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will error in a future major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\nnpm notice run mca-eduvault-frontend@1.0.0 test\r\nnpm notice run vitest run\r\n\r\n\u001B[1m\u001B[46m RUN \u001B[49m\u001B[22m \u001B[36mv3.2.7 \u001B[39m\u001B[90mC:/Users/user/Downloads/MINI/MCA_EduVault_Project/MCA_EduVault_Project/frontend\u001B[39m\r\n\r\n \u001B[32m\u2713\u001B[39m src/marksCsv.test.ts \u001B[2m(\u001B[22m\u001B[2m3 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 48\u001B[2mms\u001B[22m\u001B[39m\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m1 passed\u001B[39m\u001B[22m\u001B[90m (1)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m3 passed\u001B[39m\u001B[22m\u001B[90m (3)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 20:17:18\r\n\u001B[2m   Duration \u001B[22m 1.98s\u001B[2m (transform 149ms, setup 0ms, collect 142ms, tests 48ms, environment 0ms, prepare 365ms)\u001B[22m\r\n\r\n",
+        "durationMs": 9352,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 3,
+          "testsPassed": 3,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "frontend-builds",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will error in a future major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\nnpm notice run mca-eduvault-frontend@1.0.0 build\r\nnpm notice run vite build\r\n\u001B[36mvite v6.4.6 \u001B[32mbuilding for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u001B[32m\u2713\u001B[39m 1701 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\n\u001B[2mdist/\u001B[22m\u001B[32mindex.html                                                \u001B[39m\u001B[1m\u001B[2m    0.36 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.27 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/legacy-ppt-source-module-DkrA5LWM.mjs              \u001B[39m\u001B[1m\u001B[2m   10.32 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/legacy-doc-source-module-CrtTwhmu.mjs              \u001B[39m\u001B[1m\u001B[2m   11.06 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/pptx-source-worker-Cdvf0lxx.mjs                    \u001B[39m\u001B[1m\u001B[2m   15.11 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/docx-source-worker-C7s4ULDF.mjs                    \u001B[39m\u001B[1m\u001B[2m   15.33 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/pptx-font-demand-DEukLcqG.mjs                      \u001B[39m\u001B[1m\u001B[2m   46.96 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/legacy_doc_direct_bg-DfcQu5V4.wasm                 \u001B[39m\u001B[1m\u001B[2m1,249.06 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip: 505.01 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/legacy_ppt_direct_bg-KrEa3n7Q.wasm                 \u001B[39m\u001B[1m\u001B[2m1,406.80 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip: 592.57 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/render-worker-RSGvm_93-6s8M-xkk.js                 \u001B[39m\u001B[1m\u001B[2m1,869.31 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/pptx_parser_bg-DOYpmI3p.wasm                       \u001B[39m\u001B[1m\u001B[2m2,030.80 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip: 815.65 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/docx_parser_bg-VcDjEa4U.wasm                       \u001B[39m\u001B[1m\u001B[2m2,310.88 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip: 970.90 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/render-worker-DZt08DB--DdKy1HZP.js                 \u001B[39m\u001B[1m\u001B[2m2,811.00 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[35massets/index-DH1sKE_Z.css                                 \u001B[39m\u001B[1m\u001B[2m   39.79 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   8.71 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/render-worker-host-BPvvLDas-O6XFYMUR.js            \u001B[39m\u001B[1m\u001B[2m    0.17 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.16 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/render-worker-host-DznCpFun-Cz7okzcG.js            \u001B[39m\u001B[1m\u001B[2m    0.17 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.16 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/ppt-B1sokQM9.js                                    \u001B[39m\u001B[1m\u001B[2m    0.44 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.30 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/doc-EIH41yL4.js                                    \u001B[39m\u001B[1m\u001B[2m    0.55 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.37 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/unicode-range-CD3UJT9S-33gogNOm.js                 \u001B[39m\u001B[1m\u001B[2m    1.05 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.52 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/parse-error-placeholder-CAt4mti4-DeD4s-3A.js       \u001B[39m\u001B[1m\u001B[2m    1.08 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.58 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/chart-paint-texts-C9chlISz-B9A59JXS.js             \u001B[39m\u001B[1m\u001B[2m    1.31 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.76 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/font-source-load-ldveMjyW-BMEE4ZJM.js              \u001B[39m\u001B[1m\u001B[2m    1.85 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.99 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/error-placeholder-text-DT-UPN5r-BV2E2pie.js        \u001B[39m\u001B[1m\u001B[2m    1.87 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.92 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/font-preload-demand-ZpqJupcJ-CxNxeK5_.js           \u001B[39m\u001B[1m\u001B[2m    2.89 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   1.33 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/error-page-CoLR0cx4-4rpIlvF7.js                    \u001B[39m\u001B[1m\u001B[2m    3.14 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   1.38 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/comment-ui-runtime-D1_pVVwH-C8VwjVj2.js            \u001B[39m\u001B[1m\u001B[2m    3.44 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   1.53 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/legacy-source-LR2TRH3S-BMVMnEO5.js                 \u001B[39m\u001B[1m\u001B[2m    3.88 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   1.80 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/resolver-bridge-responder-BEe__NxL-ByXf-5rx.js     \u001B[39m\u001B[1m\u001B[2m    3.89 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   1.74 kB\u001B[22m\r\n\n\u2026[truncated]",
+        "durationMs": 39732
+      },
+      {
+        "name": "marks-csv-typecheck",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm notice run mca-eduvault-frontend@1.0.0 npx\r\nnpm notice run ^\u0022tsc^\u0022 --noEmit --jsx react-jsx --target ES2020 --module ESNext --moduleResolution bundler --allowSyntheticDefaultImports --skipLibCheck src/MarksUploadModal.tsx src/marksCsv.ts src/marksCsv.test.ts\r\n",
+        "durationMs": 11038
+      },
+      {
+        "name": "backend-entrypoint-syntax",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 415
+      },
+      {
+        "name": "frontend-dev-server-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\n  \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n  \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\u003Cmeta charset=\u0022UTF-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022/\u003E\u003Ctitle\u003EMCA EduVault | KEC\u003C/title\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\u003Cscript type=\u0022module\u0022 src=\u0022/src/main.tsx\u0022\u003E\u003C/script\u003E\u003C/body\u003E\u003C/html\u003E\n\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will error in a future major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\nnpm notice run mca-eduvault-frontend@1.0.0 dev\r\nnpm notice run vite --host 127.0.0.1 --port 5175 --strictPort\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v6.4.6\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m2247\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m5175\u001B[22m/\u001B[39m\r\n",
+        "durationMs": 4802
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "ci",
+          "--prefer-offline",
+          "--no-audit",
+          "--fund=false"
+        ],
+        "cwd": "C:\\Users\\user\\Downloads\\MINI\\MCA_EduVault_Project\\MCA_EduVault_Project\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.13.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "12.2.3",
+        "cleanup": {
+          "RootProcessId": 33980,
+          "Completed": true,
+          "ProcessesObserved": 5,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\user\\Downloads\\MINI\\MCA_EduVault_Project\\MCA_EduVault_Project\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.13.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "12.2.3",
+        "cleanup": {
+          "RootProcessId": 17728,
+          "Completed": true,
+          "ProcessesObserved": 20,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "frontend-builds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\user\\Downloads\\MINI\\MCA_EduVault_Project\\MCA_EduVault_Project\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.13.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "12.2.3",
+        "cleanup": {
+          "RootProcessId": 12164,
+          "Completed": true,
+          "ProcessesObserved": 12,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "marks-csv-typecheck",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "tsc",
+          "--noEmit",
+          "--jsx",
+          "react-jsx",
+          "--target",
+          "ES2020",
+          "--module",
+          "ESNext",
+          "--moduleResolution",
+          "bundler",
+          "--allowSyntheticDefaultImports",
+          "--skipLibCheck",
+          "src/MarksUploadModal.tsx",
+          "src/marksCsv.ts",
+          "src/marksCsv.test.ts"
+        ],
+        "cwd": "C:\\Users\\user\\Downloads\\MINI\\MCA_EduVault_Project\\MCA_EduVault_Project\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 30268,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "backend-entrypoint-syntax",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "--check",
+          "../backend/src/server.js"
+        ],
+        "cwd": "C:\\Users\\user\\Downloads\\MINI\\MCA_EduVault_Project\\MCA_EduVault_Project\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 26324,
+          "Completed": true,
+          "ProcessesObserved": 2,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "frontend-dev-server-responds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "5175",
+          "--strictPort"
+        ],
+        "cwd": "C:\\Users\\user\\Downloads\\MINI\\MCA_EduVault_Project\\MCA_EduVault_Project\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.13.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "12.2.3",
+        "cleanup": {
+          "RootProcessId": 2856,
+          "Completed": true,
+          "ProcessesObserved": 12,
+          "ProcessesTerminated": 6,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}
